@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,7 +40,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             Exercicio_InvadersTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MainScreen(modifier = Modifier.padding(innerPadding))
+//                    MainScreen(modifier = Modifier.padding(innerPadding))
+                    GameOverScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -58,8 +60,6 @@ fun MainScreen(modifier: Modifier = Modifier) {
         Column(
         ) {
             Row(
-                modifier = Modifier
-                    .height(20.dp),
 
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -72,8 +72,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
                     color = Color.White
                 )
                 Row(
-                    modifier = Modifier
-                        .align(Alignment.Top),
+                    verticalAlignment = Alignment.CenterVertically
 
                 ) {
                     Text(
@@ -85,53 +84,50 @@ fun MainScreen(modifier: Modifier = Modifier) {
                     )
                     AndroidHead(
                         modifier = Modifier
-                            .size(2.dp),
+                            .size(15.dp),
                         color = Color.Green
                     )
                     AndroidHead(
                         modifier = Modifier
-                            .size(2.dp),
+                            .size(15.dp),
                         color = Color.Green
                     )
                     AndroidHead(
                         modifier = Modifier
-                            .size(2.dp),
+                            .size(15.dp),
                         color = Color.Green
                     )
                 }
             }
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-                    .background(Color.Magenta)
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 AndroidHead(
-                    modifier = Modifier.size(200.dp),
+                    modifier = Modifier.size(50.dp),
                     color = Color.Green
                 )
                 AndroidHead(
-                    modifier = Modifier.size(200.dp),
+                    modifier = Modifier.size(50.dp),
                     color = Color.Red
                 )
                 AndroidHead(
-                    modifier = Modifier
-                        .size(200.dp),
+                    modifier = Modifier.size(50.dp),
                     color = Color.Blue
                 )
                 AndroidHead(
-                    modifier = Modifier.size(40.dp),
+                    modifier = Modifier.size(50.dp),
                     color = Color.Yellow
                 )
                 AndroidHead(
-                    modifier = Modifier.size(20.dp),
+                    modifier = Modifier.size(50.dp),
                     color = Color.Green
                 )
             }
         }
         Column(
             modifier = Modifier
-                .background(Color.LightGray)
                 .fillMaxWidth(),
             verticalArrangement = Arrangement.Bottom,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -156,12 +152,55 @@ fun MainScreen(modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun GameOverScreen(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color.Black),
+        contentAlignment = Alignment.Center
+    ){
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center
+        ) {
+            AndroidHead(
+                modifier = Modifier
+                    .size(60.dp),
+                color = Color.Green
+            )
+            AndroidHead(
+                modifier = Modifier
+                    .size(60.dp),
+                color = Color.Red
+            )
+            AndroidHead(
+                modifier = Modifier
+                    .size(60.dp),
+                color = Color.Blue
+            )
+            AndroidHead(
+                modifier = Modifier
+                    .size(60.dp),
+                color = Color.Yellow
+            )
+        }
+        Text(
+            text = "GAME OVER",
+            color = Color.White,
+            fontSize = 67.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+@Composable
 fun AndroidHead (modifier: Modifier = Modifier, color: Color) {
     Image(
         painter = painterResource(R.drawable.outline_android_24),
         contentDescription = "Android Head",
+        modifier = modifier,
         colorFilter = ColorFilter.tint(color),
-        contentScale = ContentScale.Crop,
     )
 }
 
@@ -170,6 +209,6 @@ fun PlayerPlane(modifier: Modifier = Modifier) {
     Image(
         painter = painterResource(R.drawable.baseline_keyboard_arrow_up_24),
         contentDescription = "Android Head",
-        contentScale = ContentScale.Crop
+        modifier = modifier
     )
 }
