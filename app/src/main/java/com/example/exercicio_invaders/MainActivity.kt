@@ -40,8 +40,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             Exercicio_InvadersTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-//                    MainScreen(modifier = Modifier.padding(innerPadding))
-                    GameOverScreen(modifier = Modifier.padding(innerPadding))
+                    MainScreen(modifier = Modifier.padding(innerPadding))
+//                    GameOverScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -139,7 +139,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
             )
             Text(
                 modifier = Modifier
-                    .background(Color(86, 86, 86, 255))
+                    .background(Color(208, 198, 198, 77))
                     .fillMaxWidth()
                     .padding(top = 10.dp, bottom = 10.dp),
                 textAlign = TextAlign.Center,
@@ -184,12 +184,18 @@ fun GameOverScreen(modifier: Modifier = Modifier) {
                     .size(60.dp),
                 color = Color.Yellow
             )
+            AndroidHead(
+                modifier = Modifier
+                    .size(60.dp),
+                color = Color.Green
+            )
         }
         Text(
             text = "GAME OVER",
             color = Color.White,
             fontSize = 67.sp,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
         )
     }
 }
